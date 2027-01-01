@@ -3,14 +3,19 @@ import displayLoadingScreen from '../lib/loading.js'
 let handler = async (m, { conn, args, usedPrefix, command }) => {
   let pp = 'https://i.pinimg.com/736x/eb/a7/25/eba725b9c8df5d9b199e950694f18aaf.jpg'
   await displayLoadingScreen(conn, m.chat)
-  let _muptime
-  if (process.send) {
-    process.send('uptime')
-    _muptime =
-      (await new Promise(resolve => {
-        process.once('message', resolve)
-        setTimeout(resolve, 1000)
-      })) * 1000
+  let _muptime = process.uptime() * 1000
+  if (process.send && process.connected) {
+    const seconds = await new Promise(resolve => {
+      const finish = value => {
+        clearTimeout(timer)
+        process.off('message', finish)
+        resolve(value)
+      }
+      const timer = setTimeout(finish, 1000)
+      process.once('message', finish)
+      process.send('uptime', error => { if (error) finish() })
+    })
+    if (Number.isFinite(seconds)) _muptime = seconds * 1000
   }
   let muptime = clockString(_muptime)
   let str = `あR U N T I M Eあ \n\n${muptime}`
