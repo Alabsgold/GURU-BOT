@@ -51,15 +51,21 @@ handler.before = async m => {
   if (!(m.sender in confirmation)) return
   if (!m.text) return
   let { timeout, sender, message, to, type, count } = confirmation[m.sender]
-  if (m.id === message.id) return
+  if (m.id === message.id || m.chat !== message.chat) return
+  const answer = m.text.trim().toLowerCase()
   let user = global.db.data.users[sender]
   let _user = global.db.data.users[to]
-  if (/no?/g.test(m.text.toLowerCase())) {
+  if (/^no?$/.test(answer)) {
     clearTimeout(timeout)
     delete confirmation[sender]
     return m.reply('✅ Transfer Canceled')
   }
-  if (/yes?/g.test(m.text.toLowerCase())) {
+  if (answer === 'yes' || answer === 'y') {
+    if (!user || !_user || !(user[type] >= count)) {
+      clearTimeout(timeout)
+      delete confirmation[sender]
+      return m.reply('Transfer canceled. Check the recipient and balance.')
+    }
     let previous = user[type] * 1
     let _previous = _user[type] * 1
     user[type] -= count * 1
