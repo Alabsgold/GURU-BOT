@@ -5,12 +5,12 @@ let handler = async (m, { conn, text }) => {
   if (!who) throw '✳️ tag the user'
   let txt = text.replace('@' + who.split`@`[0], '').trim()
   if (!txt) throw '✳️ Enter the amount of *Gold* you want to add'
-  if (isNaN(txt)) throw '🔢 only numbers'
-  let dmt = parseInt(txt)
-  let diamond = dmt
-
-  if (diamond < 1) throw '✳️ Mínimum  *1*'
-  let users = global.db.data.users
+  const dmt = Number(txt)
+  if (!/^\d+$/.test(txt) || !Number.isSafeInteger(dmt) || dmt < 1)
+    throw 'Enter a positive whole gold amount.'
+  const users = global.db.data.users
+  if (!users[who]) throw 'User not found.'
+  if (!Number.isSafeInteger(users[who].credit + dmt)) throw 'Invalid gold total.'
   users[who].credit += dmt
 
   await m.reply(`≡ *Gold ADDED*
