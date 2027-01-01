@@ -6,8 +6,8 @@ let handler = async (m, { conn, text }) => {
     delete conn.math[id]
     m.reply('.... ')
   }
+  if (/[^0-9.\s+*/×÷πe()pi-]/iu.test(text)) throw 'Invalid calculator input'
   let val = text
-    .replace(/[^0-9\-\/+*×÷πEe()piPI/]/g, '')
     .replace(/×/g, '*')
     .replace(/÷/g, '/')
     .replace(/π|pi/gi, 'Math.PI')
@@ -19,11 +19,10 @@ let handler = async (m, { conn, text }) => {
     .replace(/Math\.PI/g, 'π')
     .replace(/Math\.E/g, 'e')
     .replace(/\//g, '÷')
-    .replace(/\*×/g, '×')
+    .replace(/\*/g, '×')
   try {
-    console.log(val)
     let result = new Function('return ' + val)()
-    if (!result) throw result
+    if (!Number.isFinite(result)) throw result
     m.reply(`*${format}* = _${result}_`)
   } catch (e) {
     if (e == undefined)
