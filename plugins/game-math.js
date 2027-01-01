@@ -68,6 +68,8 @@ function genMath(mode) {
   let a = randomInt(a1, a2)
   let b = randomInt(b1, b2)
   let op = pickRandom([...ops])
+  // A zero divisor would display 0 ÷ 0 while expecting an arbitrary answer.
+  if (op === '/' && b === 0) b = 1
   let result = new Function(`return ${a} ${op.replace('/', '*')} ${b < 0 ? `(${b})` : b}`)()
   if (op == '/') [a, result] = [result, a]
   return {
