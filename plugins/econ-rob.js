@@ -4,8 +4,9 @@ let handler = async (m, { conn, usedPrefix, command }) => {
   if (new Date() - global.db.data.users[m.sender].lastrob < 7200000)
     throw `⏱️¡Hey! wait *${msToTime(time - new Date())}* to steal again`
   let who
-  if (m.isGroup) who = m.mentionedJid[0] ? m.mentionedJid[0] : m.quoted ? m.quoted.sender : false
+  if (m.isGroup) who = m.mentionedJid?.[0] ? m.mentionedJid[0] : m.quoted ? m.quoted.sender : false
   else who = m.chat
+  if (who === m.sender) return m.reply('Choose another player.')
   if (!who) throw `✳️ Tag someone to steal`
   if (!(who in global.db.data.users)) throw `✳️ The user is not found in my database`
   let users = global.db.data.users[who]
