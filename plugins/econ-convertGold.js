@@ -1,14 +1,12 @@
 const xppercredit = 350
 let handler = async (m, { conn, command, args }) => {
-  let count = command.replace(/^buy/i, '')
-  count = count
-    ? /all/i.test(count)
-      ? Math.floor(global.db.data.users[m.sender].exp / xppercredit)
-      : parseInt(count)
-    : args[0]
-      ? parseInt(args[0])
-      : 1
-  count = Math.max(1, count)
+  const all = /buyall$/i.test(command)
+  const count = all
+    ? Math.floor(global.db.data.users[m.sender].exp / xppercredit)
+    : Number(args[0] ?? 1)
+  if (all && count === 0) return conn.reply(m.chat, 'No XP available for this purchase.', m)
+  if (!Number.isSafeInteger(count) || count < 1)
+    return conn.reply(m.chat, 'Enter a positive whole number.', m)
   if (global.db.data.users[m.sender].exp >= xppercredit * count) {
     global.db.data.users[m.sender].exp -= xppercredit * count
     global.db.data.users[m.sender].credit += count
