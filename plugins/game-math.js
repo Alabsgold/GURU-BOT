@@ -1,3 +1,5 @@
+const starting = new WeakMap()
+
 let handler = async (m, { conn, args, usedPrefix, command }) => {
   conn.math = conn.math ? conn.math : {}
 
@@ -26,13 +28,23 @@ _📌Example : ${usedPrefix + command} normal_
       '⚠️ There are still unanswered questions in this chat',
       conn.math[id][0]
     )
-  let math = genMath(mode)
-  conn.math[id] = [
-    await conn.reply(
+  if (!starting.has(conn)) starting.set(conn, new Set())
+  const pending = starting.get(conn)
+  if (pending.has(id)) return m.reply('A question is already being sent.')
+  const math = genMath(mode)
+  pending.add(id)
+  let question
+  try {
+    question = await conn.reply(
       m.chat,
       `▢ HOW MUCH IS IT *${math.str}*=\n\n_Time:_ ${(math.time / 1000).toFixed(2)} seconds\n\n🎁 Reward : ${math.bonus} XP`,
       m
-    ),
+    )
+  } finally {
+    pending.delete(id)
+  }
+  conn.math[id] = [
+    question,
     math,
     4,
     setTimeout(() => {
