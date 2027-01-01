@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto'
 import TicTacToe from '../lib/tictactoe.js'
 
 let handler = async (m, { conn, usedPrefix, command, text }) => {
@@ -55,7 +56,7 @@ ${arr.slice(6).join('')}
     })
   } else {
     room = {
-      id: 'tictactoe-' + +new Date(),
+      id: 'tictactoe-' + randomUUID(),
       x: m.chat,
       o: '',
       game: new TicTacToe(m.sender, 'o'),
