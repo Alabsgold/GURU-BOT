@@ -2,10 +2,11 @@ let handler = async (m, { conn, command, args, usedPrefix }) => {
   let user = global.db.data.users[m.sender]
 
   if (user.chicken > 0) return m.reply('You already have this')
-  if (user.credit < 500)
+  const price = 1000
+  if (user.credit < price)
     return m.reply(`🟥 *You don't have sufficient amount of gold in your wallet to buy a chicken*`)
 
-  user.credit -= 1000
+  user.credit -= price
   user.chicken += 1
   m.reply(
     `🎉 You have successfully bought a chicken to fight! Use the command ${usedPrefix}cock-fight <amount>`
