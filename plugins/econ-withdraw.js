@@ -1,14 +1,12 @@
 const xppercredit = 1
 let handler = async (m, { conn, command, args }) => {
-  let count = command.replace(/^(wt|withdraw)/i, '')
-  count = count
-    ? /all/i.test(count)
-      ? Math.floor(global.db.data.users[m.sender].bank / xppercredit)
-      : parseInt(count)
-    : args[0]
-      ? parseInt(args[0])
-      : 1
-  count = Math.max(1, count)
+  const all = /^(wt|with|withdraw)all$/i.test(command)
+  const count = all
+    ? Math.floor(global.db.data.users[m.sender].bank / xppercredit)
+    : Number(args[0] ?? 1)
+  if (all && count === 0) return conn.reply(m.chat, 'No gold available to transfer.', m)
+  if (!Number.isSafeInteger(count) || count < 1)
+    return conn.reply(m.chat, 'Enter a positive whole number.', m)
   if (global.db.data.users[m.sender].bank >= xppercredit * count) {
     global.db.data.users[m.sender].bank -= xppercredit * count
     global.db.data.users[m.sender].credit += count
