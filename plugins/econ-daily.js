@@ -16,14 +16,14 @@ handler.command = ['daily']
 export default handler
 
 function msToTime(duration) {
-  var milliseconds = parseInt((duration % 1000) / 100),
-    seconds = Math.floor((duration / 1000) % 60),
+  duration = Math.ceil(duration / 1000) * 1000
+  let seconds = Math.floor((duration / 1000) % 60),
     minutes = Math.floor((duration / (1000 * 60)) % 60),
-    hours = Math.floor((duration / (1000 * 60 * 60)) % 24)
+    hours = Math.floor(duration / 3600000)
 
   hours = hours < 10 ? '0' + hours : hours
   minutes = minutes < 10 ? '0' + minutes : minutes
   seconds = seconds < 10 ? '0' + seconds : seconds
 
-  return hours + ' Hours ' + minutes + ' Minutes'
+  return hours + ' Hours ' + minutes + ' Minutes ' + seconds + ' Seconds'
 }
