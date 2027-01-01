@@ -7,12 +7,12 @@ let handler = async (m, { conn, text }) => {
   if (!who) throw '✳️ Tag the user'
   let txt = text.replace('@' + who.split`@`[0], '').trim()
   if (!txt) throw '✳️ Enter the amount of *XP* you want to add'
-  if (isNaN(txt)) throw ' 🔢 only numbers'
-  let xp = parseInt(txt)
-  let exp = xp
-
-  if (exp < 1) throw '✳️ Mínimum *1*'
-  let users = global.db.data.users
+  const xp = Number(txt)
+  if (!/^\d+$/.test(txt) || !Number.isSafeInteger(xp) || xp < 1)
+    throw 'Enter a positive whole XP amount.'
+  const users = global.db.data.users
+  if (!users[who]) throw 'User not found.'
+  if (!Number.isSafeInteger(users[who].exp + xp)) throw 'Invalid XP total.'
   users[who].exp += xp
 
   await m.reply(`≡ *XP ADDED*
