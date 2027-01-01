@@ -88,14 +88,6 @@ Type *surrender* to give up
     let users = global.global.db.data.users
     if ((room.game._currentTurn ^ isSurrender ? room.x : room.o) !== m.chat)
       room[room.game._currentTurn ^ isSurrender ? 'x' : 'o'] = m.chat
-    const btn = isTie ? ['TicTacToe', '/ttt'] : ['Surrender', 'surrender']
-    if (room.x !== room.o)
-      await this.reply(room.x, str, m, {
-        mentions: this.parseMention(str),
-      })
-    await this.reply(room.o, str, m, {
-      mentions: this.parseMention(str),
-    })
     if (isTie || isWin) {
       users[room.game.playerX].exp += playScore
       users[room.game.playerO].exp += playScore
@@ -103,6 +95,13 @@ Type *surrender* to give up
       if (debugMode) m.reply('[DEBUG]\n' + format(room))
       delete this.game[room.id]
     }
+    if (room.x !== room.o)
+      await this.reply(room.x, str, m, {
+        mentions: this.parseMention(str),
+      })
+    await this.reply(room.o, str, m, {
+      mentions: this.parseMention(str),
+    })
   }
   return !0
 }
