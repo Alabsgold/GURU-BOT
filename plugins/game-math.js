@@ -78,7 +78,9 @@ let operators = {
 function genMath(mode) {
   let [a1, a2, b1, b2, ops, time, bonus] = modes[mode]
   let a = randomInt(a1, a2)
-  let b = randomInt(b1, b2)
+  // Both multiplication and division construct the product a * b.
+  const limit = Math.floor(Number.MAX_SAFE_INTEGER / Math.max(1, Math.abs(a)))
+  let b = randomInt(Math.max(b1, -limit), Math.min(b2, limit + 1))
   let op = pickRandom([...ops])
   // A zero divisor would display 0 ÷ 0 while expecting an arbitrary answer.
   if (op === '/' && b === 0) b = 1
