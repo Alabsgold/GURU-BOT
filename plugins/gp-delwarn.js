@@ -1,6 +1,6 @@
 let handler = async (m, { conn, args, groupMetadata }) => {
   let who
-  if (m.isGroup) who = m.mentionedJid[0] ? m.mentionedJid[0] : m.quoted ? m.quoted.sender : false
+  if (m.isGroup) who = m.mentionedJid?.[0] || m.quoted?.sender
   else who = m.chat
   if (!who) throw `✳️ Tag or mention someone`
   if (!(who in global.db.data.users)) throw `✳️ The user is not found in my database`
