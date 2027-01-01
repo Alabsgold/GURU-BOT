@@ -9,8 +9,8 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
 *Example :
 ${usedPrefix + command} 500*`.trim()
   if (!args[0]) throw fa
-  if (isNaN(args[0])) throw fa
-  let amount = parseInt(args[0])
+  const amount = Number(args[0])
+  if (!/^\d+$/.test(args[0]) || !Number.isSafeInteger(amount)) throw fa
   m.react('🎰')
   let users = global.db.data.users[m.sender]
   let time = users.lastslot + 10000
