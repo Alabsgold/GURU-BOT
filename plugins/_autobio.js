@@ -4,14 +4,19 @@ handler.all = async function (m) {
 
   let bot = global.db.data.settings[this.user.jid] || {}
   if (bot.autoBio) {
-    let _muptime
-    if (process.send) {
-      process.send('uptime')
-      _muptime =
-        (await new Promise(resolve => {
-          process.once('message', resolve)
-          setTimeout(resolve, 1000)
-        })) * 1000
+    let _muptime = process.uptime() * 1000
+    if (process.connected && process.send) {
+      const seconds = await new Promise(resolve => {
+        const finish = value => {
+          clearTimeout(timer)
+          process.off('message', finish)
+          resolve(value)
+        }
+        const timer = setTimeout(finish, 1000)
+        process.once('message', finish)
+        process.send('uptime', error => { if (error) finish() })
+      })
+      if (Number.isFinite(seconds)) _muptime = seconds * 1000
     }
     let muptime = clockString(_muptime)
     let bio = `\n🟢 Time Active ${muptime}\n\n ┃ 💎  By GURU`
