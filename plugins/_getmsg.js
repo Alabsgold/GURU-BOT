@@ -6,7 +6,7 @@ export async function all(m) {
   if (global.db.data.users[m.sender].banned) return
   if (m.isBaileys) return
   let msgs = global.db.data.msgs
-  if (!(m.text in msgs)) return
+  if (!msgs || !Object.hasOwn(msgs, m.text)) return
   let _m = this.serializeM(
     JSON.parse(JSON.stringify(msgs[m.text]), (_, v) => {
       if (
