@@ -36,12 +36,12 @@ ${usedPrefix + command} 1000`.trim()
 
   if (botScore < playerScore) {
     users.credit += amount * 1
-    status = `Your lil chicken won the fight, and made you 🪙 ${amount * 2} gold richer! 🐥`
+    status = `Your lil chicken won the fight, and made you 🪙 ${amount} gold richer! 🐥`
   } else {
     users.credit -= amount * 1
     users.chicken -= 1
-    users.lastcf = new Date() * 1
   }
+  users.lastcf = Date.now()
 
   let result = `${status}
       `.trim()
