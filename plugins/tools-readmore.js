@@ -1,7 +1,6 @@
 let handler = async (m, { conn, text }) => {
-  let [l, r] = text.split`|`
-  if (!l) l = ''
-  if (!r) r = ''
+  const [l, ...rest] = text.split('|')
+  const r = rest.join('|')
   conn.reply(m.chat, l + readMore + r, m)
 }
 handler.help = ['readmore <text1>|<text2>']
