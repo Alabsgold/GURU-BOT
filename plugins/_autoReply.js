@@ -2,8 +2,7 @@ export async function all(m) {
   // when someone sends a group link to the bot's dm
   if (
     (m.mtype === 'groupInviteMessage' ||
-      m.text.startsWith('https://chat') ||
-      m.text.startsWith('open this link')) &&
+      /^(?:open this link[^\n]*?\s)?https:\/\/chat\.whatsapp\.com\/[\w-]+/i.test(m.text ?? '')) &&
     !m.isBaileys &&
     !m.isGroup
   ) {
