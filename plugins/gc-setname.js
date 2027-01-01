@@ -1,13 +1,10 @@
-let handler = async (m, { conn, args, text }) => {
-  if (!text) throw `*ENTER THE NAME YOU WANT TO BE THE NEW GROUP NAME*`
+let handler = async (m, { conn, text }) => {
+  const subject = text?.trim()
+  if (!subject) throw '*ENTER THE NAME YOU WANT TO BE THE NEW GROUP NAME*'
   try {
-    let text = args.join` `
-    if (!args || !args[0]) {
-    } else {
-      conn.groupUpdateSubject(m.chat, text)
-    }
-  } catch (e) {
-    throw '*SORRY THERE WAS AN ERROR, THE NAME CAN NOT BE MORE THAN 25 CHARACTERS*'
+    await conn.groupUpdateSubject(m.chat, subject)
+  } catch {
+    throw '*Could not update the group name. Check the name and bot permissions.*'
   }
 }
 handler.help = ['setname <text>']
