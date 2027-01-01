@@ -24,7 +24,7 @@ let handler = async (m, { conn, usedPrefix }) => {
     wealth = 'Millionaire🤑'
   } else if (`${user.bank}` <= 1000000000) {
     wealth = 'Multi-Millionaire🤑'
-  } else if (`${user.bank}` <= 10000000000) {
+  } else {
     wealth = 'Billionaire🤑🤑'
   }
 
