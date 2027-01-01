@@ -14,14 +14,16 @@ async function handler(m, { conn, args, usedPrefix, command }) {
 `.trim()
   const type = (args[0] || '').toLowerCase()
   if (!item.includes(type)) return conn.reply(m.chat, lol, m, { mentions: [m.sender] })
-  const count =
-    Math.min(Number.MAX_SAFE_INTEGER, Math.max(1, isNumber(args[1]) ? parseInt(args[1]) : 1)) * 1
+  const count = Number(args[1])
+  if (!/^\d+$/.test(args[1]) || !Number.isSafeInteger(count) || count < 1)
+    return m.reply('Enter a positive whole amount.')
   let who =
     m.mentionedJid && m.mentionedJid[0]
       ? m.mentionedJid[0]
       : args[2]
         ? args[2].replace(/[@ .+-]/g, '') + '@s.whatsapp.net'
         : ''
+  if (who === m.sender) return m.reply('Choose another recipient.')
   if (!who) return m.reply('✳️ Tag the user')
   if (!(who in global.db.data.users)) return m.reply(`✳️ User is not in my database`)
   if (user[type] * 1 < count) return m.reply(`✳️  *${type}*  insufficient to transfer`)
@@ -97,7 +99,3 @@ handler.command = ['payxp', 'transfer', 'give']
 handler.disabled = false
 
 export default handler
-
-function isNumber(x) {
-  return !isNaN(x)
-}
